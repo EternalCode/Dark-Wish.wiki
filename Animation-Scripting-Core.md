@@ -10,37 +10,38 @@ This page will describe the functionality of each available animation script com
 <details><summary>Click to view</summary>
 <p>
 
-* startscript
-* setvar
-* copyvar
-* addvar
-* subvar
-* mulvar
-* divvar
-* goto
-* pauseframes
-* wait
-* addpalbuffer
-* clearpalbuffer
-* beginfade
-* loadbg2
-* showbg bgid
-* hidebg bgid
-* loadsprite
-* deletesprite
-* rendersprite
-* movesprite
-* animatesprite
-* showsprite
-* hideprite
-* setspritepal
-* spritetobg
-* spritebgclear
-* spriteblend
-* excludeblend
-* darken
-* lighten
-* movewave
+* [startscript](#012-startscript)
+* [setvar](#004-setvar)
+* [copyvar](#003-copyvar)
+* [addvar](#005-addvar)
+* [subvar](#006-subvar)
+* [mulvar](#007-mulvar)
+* [divvar](#008-divvar)
+* [goto](#009-goto)
+* [pauseframes](#013-pauseframes)
+* [wait](#011-wait)
+* [addpalbuffer](#025-addpalbuffer)
+* [clearpalbuffer](#024-clearpalbuffer)
+* [beginfade](#026-beginfade)
+* [loadbg2](#028-loadbg2)
+* [showbg](#029-showbg)
+* [hidebg](#030-hidebg)
+* [loadsprite](#000-loadsprite)
+* [deletesprite](#001-deletesprite)
+* [rendersprite](#002-rendersprite)
+* [showsprite](#015-showsprite)
+* [hidesprite](#016-hidesprite)
+* [setspritepal](#017-setspritepal)
+* [spritetobg](#018-spritetobg)
+* [spritebgclear](#019-spritebgclear)
+* [spriteblend](#020-spriteblend)
+* [excludeblend](#021-excludeblend)
+* [includeblend](#031-includeblend)
+* [darken](#022-darken)
+* [lighten](#023-lighten)
+* [animatesprite](#014-animatesprite)
+* [movesprite](#010-movesprite)
+* [movewave](#027-movewave)
 
 </p>
 </details>
@@ -55,6 +56,7 @@ Given a pointer to an animation script, set the animation script for an availabl
 **Example:**\
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`startscript AnimationScript`
 
+[Back to table of contents](#table-of-contents)
 ***
 
 ### 004 `setvar`
@@ -67,6 +69,7 @@ Given a scripting variable ID and numeric value, set the variable to the value. 
 **Example:**\
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`setvar 0x8003 2028`
 
+[Back to table of contents](#table-of-contents)
 ***
 
 ### 003 `copyvar`
@@ -79,6 +82,7 @@ Given source and destination variable IDs, copies the value from the source vari
 **Example:**\
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`copyvar 0x4000 0x800D`
 
+[Back to table of contents](#table-of-contents)
 ***
 
 ### 005 `addvar`
@@ -91,6 +95,7 @@ Given a variable ID and a numeric value, increments the variable's value by the 
 **Example:**\
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`addvar 0x8000 0x4`
 
+[Back to table of contents](#table-of-contents)
 ***
 
 ### 006 `subvar`
@@ -103,6 +108,7 @@ Given a variable ID and a numeric value, decrements the variable's value by the 
 **Example:**\
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`subvar 0x8000 0x12`
 
+[Back to table of contents](#table-of-contents)
 ***
 
 ### 007 `mulvar`
@@ -115,6 +121,7 @@ Given a variable ID and a numeric value, multiplies the variable's value by the 
 **Example:**\
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`mulvar 0x8000 10`
 
+[Back to table of contents](#table-of-contents)
 ***
 
 ### 008 `divvar`
@@ -127,6 +134,7 @@ Given a variable ID and a numeric value, divides the variable's value by the giv
 **Example:**\
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`subvar 0x8000 0x12`
 
+[Back to table of contents](#table-of-contents)
 ***
 
 ### 009 `goto`
@@ -138,6 +146,7 @@ Given a script pointer address, set the current thread pointer to that pointer.
 **Example:**\
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`goto script`
 
+[Back to table of contents](#table-of-contents)
 ***
 
 ### 013 `pauseframes`
@@ -149,6 +158,7 @@ Sets the current thread as waiting for a given amount of frames. Threads in wait
 **Example:**\
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`pauseframes 60`
 
+[Back to table of contents](#table-of-contents)
 ***
 
 ### 011 `wait`
@@ -160,6 +170,7 @@ Sets the current thread as waiting. Threads in wait state will not execute the n
 **Example:**\
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`wait`
 
+[Back to table of contents](#table-of-contents)
 ***
 
 ### 025 `addpalbuffer`
@@ -172,6 +183,7 @@ Inorder to fade screen elements, a buffer is populated which contains all the el
 **Example:**\
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`addpalbuffer 0x800D true`
 
+[Back to table of contents](#table-of-contents)
 ***
 
 ### 024 `clearpalbuffer`
@@ -183,6 +195,7 @@ Inorder to fade screen elements, a buffer is populated which contains all the el
 **Example:**\
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`clearpalbuffer`
 
+[Back to table of contents](#table-of-contents)
 ***
 
 ### 026 `beginfade`
@@ -200,3 +213,292 @@ Fades all elements included in the palbuffer into a given color in a specified a
 
 **Example:**\
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`beginfade 8 0x1CF8 FADETO true`
+
+[Back to table of contents](#table-of-contents)
+***
+
+### 028 `loadbg2`
+**Arguments:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*halfword* palsize
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*pointer* tileset
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*pointer* tilemap
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*pointer* palette
+
+Load into BG2 the provided data. Palsize is the size of the palette in bytes.
+
+**Example:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`loadbg 32 bgTiles bgMap bgPal`
+
+[Back to table of contents](#table-of-contents)
+***
+
+### 029 `showbg`
+**Arguments:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*byte* bgid
+
+Mark a given BGid for syncing and display.
+
+**Example:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`showbg 2`
+
+[Back to table of contents](#table-of-contents)
+***
+
+### 030 `hidebg`
+**Arguments:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*byte* bgid
+
+Hide a given BGid. The BG's assets will still be in VRAM, the BG will just not be rendered.
+
+**Example:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`hidebg 2`
+
+[Back to table of contents](#table-of-contents)
+***
+
+### 000 `loadsprite`
+**Arguments:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*pointer* graphics
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*pointer* palette
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*pointer* oam
+
+Loads a sprite and marks it as invisible. But the graphics and palette pointer are compressed. The OAM pointer is to a raw OAM struct. Once the sprite is loaded it's ID is stored in variable `0x800D`.
+The graphics pointer must be in this format:
+```c
+struct CompressedSpriteSheet {
+    void* data;// LZ77 compressed pixel data
+    u16 size;// Uncompressed size of pixel data
+    u16 tag;
+};
+```
+The Palette pointer must be in this format:
+```c
+struct SpritePalette {
+    const void* data;
+    u16 tag;
+};
+```
+
+**Example:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`loadsprite gfx pal oam`
+
+[Back to table of contents](#table-of-contents)
+***
+
+### 001 `deletesprite`
+**Arguments:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*halfword* variable
+
+The variable argument must contain the sprite ID of a sprite. Deletes a sprite with that ID frees all tiles/palettes for the sprite.
+
+**Example:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`deletesprite 0x800D`
+
+[Back to table of contents](#table-of-contents)
+***
+
+### 002 `rendersprite`
+**Arguments:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*halfword* variable
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*halfword* x
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*halfword* y
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*pointer* rotscaling animation
+
+The variable parameter contains the ID of the sprite to render. The X and Y parameters are both signed values, the sprite will appear at the specified coordinates. The rotscale animation is an affine transformation struct pointer containing rotation and scaling script for the sprite to run. The rotscale animation will be assigned to the sprite and started on render.
+
+**Example:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`rendersprite 0x800D 50 100 nullrsf`
+
+[Back to table of contents](#table-of-contents)
+***
+
+### 015 `showsprite`
+**Arguments:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*halfword* variable
+
+Given a variable containing a loaded sprite ID, show the sprite.
+
+**Example:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`showsprite 0x800D`
+
+[Back to table of contents](#table-of-contents)
+***
+
+### 016 `hidesprite`
+**Arguments:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*halfword* variable
+
+Given a variable containing a loaded sprite ID, hide the sprite.
+
+**Example:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`hidesprite 0x800D`
+
+[Back to table of contents](#table-of-contents)
+***
+
+### 017 `setspritepal`
+**Arguments:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*halfword* variable
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*pointer* palette
+
+Given a variable containing a loaded sprite ID, sets that sprite's palette to the given uncompressed palette. Note any sprites sharing the palette will also be changed to the new palette.
+
+**Example:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`setspritepal 0x800D palnew`
+
+[Back to table of contents](#table-of-contents)
+***
+
+### 018 `spritetobg`
+**Arguments:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*halfword* variable
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*pointer* width
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*pointer* height
+
+Given a variable containing a loaded sprite ID, mirrors the sprite into BG1 and sets the sprite as invisible. The Width and Height parameters refer to the amount of 8x8 tiles comprise the sprite's width and height. For example, a 64x64 sprite the width and height are both 8.
+
+**Example:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`spritetobg 0x800D 8 8`
+
+[Back to table of contents](#table-of-contents)
+***
+
+### 019 `spritebgclear`
+**Arguments:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*halfword* variable
+
+Given a variable containing a loaded sprite ID, marks the sprite as not invisible. Also clears BG1's tilemap and tileset VRAM. Palram is unchanged.
+
+**Example:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`spritebgclear 0x800D`
+
+[Back to table of contents](#table-of-contents)
+***
+
+### 020 `spriteblend`
+**Arguments:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*byte* coefficientA
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*byte* coefficientB
+
+Marks all sprites not excluded for blending against BG1. CoefficientA and CoefficientB control how much of BG1 and a blending sprite will blend. A higher coefficientA means the background will appear more than the sprite, and vise versa for coefficientB.
+
+**Example:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`spriteblend 8 8`
+
+[Back to table of contents](#table-of-contents)
+***
+
+### 021 `excludeblend`
+**Arguments:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*halfword* variable
+
+Given a variable containing a loaded sprite ID, marks that sprite to be excluded from blending.
+
+**Example:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`excludeblend 0x800D`
+
+[Back to table of contents](#table-of-contents)
+***
+
+### 031 `includeblend`
+**Arguments:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*halfword* variable
+
+Given a variable containing a loaded sprite ID, marks that sprite to be included for blending. This command is meant to be used on a sprite which has been excluded previously, as it undoes the exclusion flag from the sprite.
+
+**Example:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`excludeblend 0x800D`
+
+[Back to table of contents](#table-of-contents)
+***
+
+### 022 `darken`
+```assembly
+.equ INBG0, (1 << 0)
+.equ INBG1, (1 << 1)
+.equ INBG2, (1 << 2)
+.equ INBG3, (1 << 3)
+```
+
+**Arguments:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*halfword* factor
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*define* incbgs
+
+Given a factor, darkens every sprite non-blend excluded sprite by that factor. Higher factor means darker. Additionally, takes another argument containing a bitfield of the BGs to include for darkening.
+
+**Example:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`darken 0xC INBG0|INBG1|INBG3`
+
+[Back to table of contents](#table-of-contents)
+***
+
+### 023 `lighten`
+```assembly
+.equ INBG0, (1 << 0)
+.equ INBG1, (1 << 1)
+.equ INBG2, (1 << 2)
+.equ INBG3, (1 << 3)
+```
+
+**Arguments:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*halfword* factor
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*define* incbgs
+
+Given a factor, lightens every sprite non-blend excluded sprite by that factor. Higher factor means lighter. Additionally, takes another argument containing a bitfield of the BGs to include for lightening.
+
+**Example:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`lighten 4 INBG0|INBG1|INBG3`
+
+[Back to table of contents](#table-of-contents)
+***
+
+### 014 `animatesprite`
+**Arguments:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*halfword* variable
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*pointer* rotscaling animation
+
+Given a variable containing a loaded sprite ID, assigns it a rotation scaling animation script pointer. The rotscale animation is an affine transformation struct pointer containing rotation and scaling script for the sprite to run. The rotscale animation will be assigned to the sprite and started on render.
+
+**Example:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`animatesprite 0x800D rotscaleanim`
+
+[Back to table of contents](#table-of-contents)
+***
+
+### 010 `movesprite`
+**Arguments:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*halfword* variable
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*halfword* xOffset
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*halfword* yOffset
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*halfword* frames
+
+Given a variable containing a loaded sprite ID, moves the sprite xOffset pixels to the left and yOffset pixels to the right. Continues apply the offset for the given amount of frames. xOffset and yOffset are both signed values, allowing for right and upward movement respectively.
+
+**Example:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`movesprite 0x800D 5 5 20`
+
+[Back to table of contents](#table-of-contents)
+***
+
+### 027 `movewave`
+```assembly
+.equ BOUNCE, 0xF
+.equ SINWAVE, 0xFF
+```
+
+**Arguments:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*halfword* variableA
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*halfword* variableB
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*byte* amplitude
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*byte* frequency
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*define* wavetype
+
+Moves a sprite in a wave from it's position to the position of a second sprite. VariableA contains the sprite ID of the sprite to move in the wave, and VariableB contains the sprite ID of the destination sprite. The remaining arguements customize the wave. Amplitude is the height of the wave, the frequency is the amount of "bounces" the wave has. If the wavetype is `BOUNCE`, then the sinwave will only contain positive values. If the wavetype is `SINWAVE` it will be a normal sine wave.
+
+**Example:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`movewave 0x8000 0x800D 2 32 SINWAVE`
+
+
+[Back to table of contents](#table-of-contents)
+
+***
