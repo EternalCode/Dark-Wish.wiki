@@ -302,12 +302,12 @@ The variable argument must contain the sprite ID of a sprite. Deletes a sprite w
 
 ### 002 `rendersprite`
 **Arguments:**\
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*halfword* variable
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*halfword* x
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*halfword* y
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*halfword* variable id
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*halfword* variable x
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*halfword* variable y
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*pointer* rotscaling animation
 
-The variable parameter contains the ID of the sprite to render. The X and Y parameters are both signed values, the sprite will appear at the specified coordinates. The rotscale animation is an affine transformation struct pointer containing rotation and scaling script for the sprite to run. The rotscale animation will be assigned to the sprite and started on render.
+The variable parameter contains the ID of the sprite to render. The X and Y parameters are both variables which contain signed values, the sprite will appear at the specified coordinates. The rotscale animation is an affine transformation struct pointer containing rotation and scaling script for the sprite to run. The rotscale animation will be assigned to the sprite and started on render.
 
 **Example:**\
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`rendersprite 0x800D 50 100 nullrsf`
