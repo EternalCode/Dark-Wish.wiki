@@ -1,5 +1,5 @@
 # Animation Scripting Commands
-**Updated as of: 2/20/2019**
+**Updated as of: 2/21/2019**
 
 This page will describe the functionality of each available animation script command in Darkwish's battle engine animation core. Suggestions for names of commands are welcome, please create an issue. 
 
@@ -18,6 +18,12 @@ This page will describe the functionality of each available animation script com
 * [mulvar](#007-mulvar)
 * [divvar](#008-divvar)
 * [goto](#009-goto)
+* [call](#038-call)
+* [return](#039-return)
+* [compare](#041-compare)
+* [comparevars](#042-comparevars)
+* [if1](#040-if1)
+* [if2](#040-if2)
 * [pauseframes](#013-pauseframes)
 * [wait](#011-wait)
 * [addpalbuffer](#025-addpalbuffer)
@@ -26,6 +32,7 @@ This page will describe the functionality of each available animation script com
 * [loadbg2](#028-loadbg2)
 * [showbg](#029-showbg)
 * [hidebg](#030-hidebg)
+* [quakebg](#037-quakebg)
 * [loadsprite](#000-loadsprite)
 * [deletesprite](#001-deletesprite)
 * [rendersprite](#002-rendersprite)
@@ -45,6 +52,11 @@ This page will describe the functionality of each available animation script com
 * [flashsprite](#032-flashsprite)
 * [getattacker](#033-getattacker)
 * [getdefender](#034-getdefender)
+* [getattackercoords](#035-getattackercoords)
+* [getdefendercoords](#036-getdefendercoords)
+* [fastsetbattlers](#044-fastsetbattlers)
+* [sideof](#043-sideof)
+* [shakehpbox](#045-shakehpbox)
 
 </p>
 </details>
@@ -152,6 +164,104 @@ Given a script pointer address, set the current thread pointer to that pointer.
 [Back to table of contents](#table-of-contents)
 ***
 
+### 038 `call`
+**Arguments:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*pointer* address
+
+Given a script pointer address, set the current thread pointer to that pointer. Saves the address of the current script pointer so that it can be returned to via the `return` command. 
+
+**Example:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`call script`
+
+[Back to table of contents](#table-of-contents)
+***
+
+### 039 `return`
+**Arguments:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*No Args*
+
+Returns the the most recent set script pointer in the callstack.
+
+**Example:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`return`
+
+[Back to table of contents](#table-of-contents)
+***
+
+### 041 `compare`
+**Arguments:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*halfword* variable
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*halfword* value
+
+Compares the variable's value to the given value and sets the script thread's comparison buffer to one of the following values:
+
+> 0x00 = Variable is less than Value \
+> 0x01 = Variable is equal to Value \
+> 0x02 = Variable is greater than Value \
+> 0x03 = Variable is less than or equal to Value
+
+**Example:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`compare 0x800D 0x30`
+
+[Back to table of contents](#table-of-contents)
+***
+
+### 042 `comparevars`
+**Arguments:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*halfword* varA
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*halfword* varB
+
+Compares the variableA's value to the value of variableB, and sets the script thread's comparison buffer to one of the following values:
+
+> 0x00 = VariableA is less than VariableB \
+> 0x01 = VariableA is equal to VariableB \
+> 0x02 = VariableA is greater than VariableB \
+> 0x03 = VariableA is less than or equal to VariableB 
+
+**Example:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`comparevars 0x800D 0x8000`
+
+[Back to table of contents](#table-of-contents)
+***
+
+### 040 `if1`
+**Arguments:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*byte* condition
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*byte* filler
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*word* script
+
+Checks the script's comparison buffer and compares it to the given condition. If they are equal, runs the [goto](#009-goto) command with a given script argument. Valid condition values include:
+
+> 0x00 = VariableA is less than VariableB \
+> 0x01 = VariableA is equal to VariableB \
+> 0x02 = VariableA is greater than VariableB \
+> 0x03 = VariableA is less than or equal to VariableB 
+
+**Example:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`if1 0x1 goto animationOpponent`
+
+[Back to table of contents](#table-of-contents)
+***
+
+### 040 `if2`
+**Arguments:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*byte* condition
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*byte* filler
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*word* script
+
+Checks the script's comparison buffer and compares it to the given condition. If they are equal, runs the [call](#038-call) command with a given script argument. Valid condition values include:
+
+> 0x00 = VariableA is less than VariableB \
+> 0x01 = VariableA is equal to VariableB \
+> 0x02 = VariableA is greater than VariableB \
+> 0x03 = VariableA is less than or equal to VariableB 
+
+**Example:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`if2 0x1 call animationOpponent`
+
+[Back to table of contents](#table-of-contents)
+***
+
 ### 013 `pauseframes`
 **Arguments:**\
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*byte* frames
@@ -255,6 +365,23 @@ Hide a given BGid. The BG's assets will still be in VRAM, the BG will just not b
 
 **Example:**\
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`hidebg 2`
+
+[Back to table of contents](#table-of-contents)
+***
+
+### 037 `quakebg`
+**Arguments:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*byte* bgid
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*byte* xQuake
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*byte* yQuake
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*byte* quakes
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*byte* delay
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*boolean* wait
+
+Shakes a given BG layer. xQuake is the amount of pixels to shake the BG in the X direction. yQuake is the amount of pixels to shake the BG in the Y direction. Each quake will pause the given delay amount of frames before the next quake. The amount of quakes total is given by the parameter quakes. The animation can be made to clear the wait state once it's complete if the wait boolean is set.
+
+**Example:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`quakebg 1 2 0 2 2 true`
 
 [Back to table of contents](#table-of-contents)
 ***
@@ -541,6 +668,74 @@ Sets variable 0x800D with the ID of the defender's sprite. This will only work i
 
 **Example:**\
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`getdefender`
+
+[Back to table of contents](#table-of-contents)
+***
+
+### 035 `getattackercoords`
+**Arguments:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*No Args*
+
+Sets variable 0x8000 to the attacker's x position. Sets variable 0x8001 with the attacker's y position. This will only work if the animation is for a move, or manually set in the action event. The attacker is the sprite Id which is making the attack.
+
+**Example:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`getattackercoords`
+
+[Back to table of contents](#table-of-contents)
+***
+
+### 036 `getdefendercoords`
+**Arguments:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*No Args*
+
+Sets variable 0x8000 to the defender's x position. Sets variable 0x8001 with the defender's y position. This will only work if the animation is for a move, or manually set in the action event. The defender is the sprite Id which is receiving the attack.
+
+**Example:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`getattackercoords`
+
+[Back to table of contents](#table-of-contents)
+***
+
+### 044 `fastsetbattlers`
+**Arguments:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*No Args*
+
+Sets the following variables with the relevant data:
+```Assembly
+.equ attacker, 0x8004
+.equ target, 0x8005
+.equ targetx, 0x8006
+.equ targety, 0x8007
+.equ attackerx, 0x8008
+.equ attackery, 0x8009
+```
+
+**Example:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`fastsetbattlers`
+
+[Back to table of contents](#table-of-contents)
+***
+
+### 043 `sideof`
+**Arguments:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*halfword* variable 
+
+Given a variable with the sprite ID of a battler, sets the animation thread's condition buffer to false (0) if the sprite is on the player's side. If the sprite is on the opponent's side, sets the condition buffer to true (1).
+
+**Example:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`sideof attacker`
+
+[Back to table of contents](#table-of-contents)
+***
+
+### 045 `shakehpbox`
+**Arguments:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*No Args*
+
+Given a variable with the sprite ID of a battler, shakes that battler's HP box for pre-damage animation.
+
+**Example:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`shakehpbox target`
 
 [Back to table of contents](#table-of-contents)
 ***
