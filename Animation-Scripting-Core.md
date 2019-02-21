@@ -42,6 +42,9 @@ This page will describe the functionality of each available animation script com
 * [animatesprite](#014-animatesprite)
 * [movesprite](#010-movesprite)
 * [movewave](#027-movewave)
+* [flashsprite](#032-flashsprite)
+* [getattacker](#033-getattacker)
+* [getdefender](#034-getdefender)
 
 </p>
 </details>
@@ -500,5 +503,44 @@ Moves a sprite in a wave from it's position to the position of a second sprite. 
 
 
 [Back to table of contents](#table-of-contents)
+***
 
+### 032 `flashsprite`
+**Arguments:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*halfword* variable
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*halfword* duration
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*halfword* times
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*boolean* wait
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*halfword* color
+
+Flash a sprite a certain color some about of times, given a variable containing the sprite's ID. The boolean `wait` determines if the command should unfreeze the thread once it's finished running. The duration is the time between the flashes.
+
+**Example:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`flashsprite 0x8002 5 20 true x0FFFF`
+
+[Back to table of contents](#table-of-contents)
+***
+
+### 033 `getattacker`
+**Arguments:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*No Args*
+
+Sets variable 0x800D with the ID of the attacker's sprite. This will only work if the animation is for a move, or manually set in the action event.
+
+**Example:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`getattacker`
+
+[Back to table of contents](#table-of-contents)
+***
+
+### 034 `getdefender`
+**Arguments:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*No Args*
+
+Sets variable 0x800D with the ID of the defender's sprite. This will only work if the animation is for a move, or manually set in the action event.
+
+**Example:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`getdefender`
+
+[Back to table of contents](#table-of-contents)
 ***
