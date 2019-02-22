@@ -44,6 +44,7 @@ This page will describe the functionality of each available animation script com
 * [hidesprite](#016-hidesprite)
 * [setspritepal](#017-setspritepal)
 * [spritetobg](#018-spritetobg)
+* [fadespritebg](#053-fadespritebg)
 * [spritebgclear](#019-spritebgclear)
 * [spriteblend](#020-spriteblend)
 * [excludeblend](#021-excludeblend)
@@ -567,6 +568,25 @@ Given a variable containing a loaded sprite ID, mirrors the sprite into BG1 and 
 
 **Example:**\
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`spritetobg 0x800D 8 8`
+
+[Back to table of contents](#table-of-contents)
+***
+
+### 053 `fadespritebg`
+```assembly
+.equ FADETO, 0
+.equ FADEFROM, 1
+```
+**Arguments:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*byte* transitions
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*halfword* color
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*define* direction
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*boolean* wait
+
+Fades ONLY the spritebg (BG1) into a given color in a specified amount of transitions. If the direction given is `FADETO` then fades the palettes into that color. If the direction given is `FADEFROM`, then fades from the given color into the original color. The `wait` boolean determines if the script thread should enter waitstate until the palettes finish fading. 
+
+**Example:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`fadespritebg8 0x1CF8 FADETO true`
 
 [Back to table of contents](#table-of-contents)
 ***
