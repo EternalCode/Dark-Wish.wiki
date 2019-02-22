@@ -1,5 +1,5 @@
 # Animation Scripting Commands
-**Updated as of: 2/21/2019**
+**Updated as of: 2/22/2019**
 
 This page will describe the functionality of each available animation script command in Darkwish's battle engine animation core. Suggestions for names of commands are welcome, please create an issue. 
 
@@ -11,12 +11,15 @@ This page will describe the functionality of each available animation script com
 <p>
 
 * [startscript](#012-startscript)
+* [runtask](#049-runtask)
 * [setvar](#004-setvar)
 * [copyvar](#003-copyvar)
 * [addvar](#005-addvar)
 * [subvar](#006-subvar)
 * [mulvar](#007-mulvar)
 * [divvar](#008-divvar)
+* [addvars](#047-addvars)
+* [subvars](#048-subvars)
 * [goto](#009-goto)
 * [call](#038-call)
 * [return](#039-return)
@@ -33,7 +36,8 @@ This page will describe the functionality of each available animation script com
 * [showbg](#029-showbg)
 * [hidebg](#030-hidebg)
 * [quakebg](#037-quakebg)
-* [loadsprite](#000-loadsprite)
+* [loadspritefull](#000-loadspritefull)
+* [loadsprite](#052-loadsprite)
 * [deletesprite](#001-deletesprite)
 * [rendersprite](#002-rendersprite)
 * [showsprite](#015-showsprite)
@@ -46,9 +50,11 @@ This page will describe the functionality of each available animation script com
 * [includeblend](#031-includeblend)
 * [darken](#022-darken)
 * [lighten](#023-lighten)
+* [setframessprite](#051-setframessprite)
 * [animatesprite](#014-animatesprite)
 * [movesprite](#010-movesprite)
 * [movewave](#027-movewave)
+* [quakesprite](#050-quakesprite)
 * [flashsprite](#032-flashsprite)
 * [getattacker](#033-getattacker)
 * [getdefender](#034-getdefender)
@@ -70,6 +76,22 @@ Given a pointer to an animation script, set the animation script for an availabl
 
 **Example:**\
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`startscript AnimationScript`
+
+[Back to table of contents](#table-of-contents)
+***
+
+### 049 `runtask`
+**Arguments:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*pointer* TaskPtr
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*halfword* varArg1
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*byte* Arg2
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*halfword* Arg3
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*halfword* Arg4
+
+Starts the given task and sets the private variables for the task with the given args. varArg1 is a variable, the variable is dereferenced and the value is used for the first arg.
+
+**Example:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`runtask TaskMoveSinLeftAndRight poisonParticle 2 12 0`
 
 [Back to table of contents](#table-of-contents)
 ***
@@ -152,14 +174,41 @@ Given a variable ID and a numeric value, divides the variable's value by the giv
 [Back to table of contents](#table-of-contents)
 ***
 
-### 009 `goto`
+### 008 `divvar`
 **Arguments:**\
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*pointer* address
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*halfword* variable
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*halfword* value
 
-Given a script pointer address, set the current thread pointer to that pointer.  
+Given a variable ID and a numeric value, divides the variable's value by the given value. The quotient is stored in the given variable. Variables 0x800X series and lower may be used. These variables are the same as the overworld scripting variables.
 
 **Example:**\
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`goto script`
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`subvar 0x8000 0x12`
+
+[Back to table of contents](#table-of-contents)
+***
+
+### 047 `addvars`
+**Arguments:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*halfword* VarA
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*halfword* VarB
+
+Add the value of variable B and variable A together. Put the sum in Variable A. 
+
+**Example:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`addvars 0x8000 0x8001`
+
+[Back to table of contents](#table-of-contents)
+***
+
+### 048 `subvars`
+**Arguments:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*halfword* VarA
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*halfword* VarB
+
+Subtract the value of variable B from variable A. Put the difference in Variable A. 
+
+**Example:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`addvars 0x8000 0x8001`
 
 [Back to table of contents](#table-of-contents)
 ***
@@ -386,13 +435,42 @@ Shakes a given BG layer. xQuake is the amount of pixels to shake the BG in the X
 [Back to table of contents](#table-of-contents)
 ***
 
-### 000 `loadsprite`
+### 000 `loadspritefull`
 **Arguments:**\
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*pointer* graphics
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*pointer* palette
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*pointer* oam
 
-Loads a sprite and marks it as invisible. But the graphics and palette pointer are compressed. The OAM pointer is to a raw OAM struct. Once the sprite is loaded it's ID is stored in variable `0x800D`.
+Loads a sprite and marks it as invisible. The graphics and palette pointer must be to compressed data. Both the graphics and the palette will be full uncompressed and allocated in VRAM. The OAM pointer is to a raw OAM struct. Once the sprite is loaded it's ID is stored in variable `0x800D`.
+The graphics pointer must be in this format:
+```c
+struct CompressedSpriteSheet {
+    void* data;// LZ77 compressed pixel data
+    u16 size;// Uncompressed size of pixel data
+    u16 tag;
+};
+```
+The Palette pointer must be in this format:
+```c
+struct SpritePalette {
+    const void* data;
+    u16 tag;
+};
+```
+
+**Example:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`loadspritefull gfx pal oam`
+
+[Back to table of contents](#table-of-contents)
+***
+
+### 052 `loadsprite`
+**Arguments:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*pointer* graphics
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*pointer* palette
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*pointer* oam
+
+Loads a sprite and marks it as invisible. The graphics and palette pointer must be to compressed data. The palette and the graphics pointer will **NOT** be committed to memory. Only used to create a template. The OAM pointer is to a raw OAM struct. Once the sprite is loaded it's ID is stored in variable `0x800D`.
 The graphics pointer must be in this format:
 ```c
 struct CompressedSpriteSheet {
@@ -595,6 +673,20 @@ Given a variable containing a loaded sprite ID, assigns it a rotation scaling an
 [Back to table of contents](#table-of-contents)
 ***
 
+### 051 `setframessprite`
+**Arguments:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*byte* starting frame
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*halfword* variable
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*pointer* frames animation
+
+Given a variable containing a loaded sprite ID, assigns it a frames animation script pointer. The frame animation will start once this command is executed, starting on the given starting frame.
+
+**Example:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`setframessprite 0 paralyzeParticle paralyzeLoopPtr`
+
+[Back to table of contents](#table-of-contents)
+***
+
 ### 010 `movesprite`
 **Arguments:**\
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*halfword* variable
@@ -627,6 +719,25 @@ Moves a sprite in a wave from it's position to the position of a second sprite. 
 
 **Example:**\
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`movewave 0x8000 0x800D 2 32 SINWAVE`
+
+
+[Back to table of contents](#table-of-contents)
+***
+
+### 050 `quakesprite`
+
+**Arguments:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*halfword* variable
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*byte* xQuake
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*byte* yQuake
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*byte* Shakes
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*byte* Delay
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*boolean* wait
+
+The sprite version of [quakebg](#037-quakebg).
+
+**Example:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`quakesprite target 6 0 2 5 true`
 
 
 [Back to table of contents](#table-of-contents)
