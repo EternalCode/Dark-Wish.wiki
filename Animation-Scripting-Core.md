@@ -12,6 +12,7 @@ This page will describe the functionality of each available animation script com
 
 * [startscript](#012-startscript)
 * [runtask](#049-runtask)
+* [waittask](#054-waittask)
 * [setvar](#004-setvar)
 * [copyvar](#003-copyvar)
 * [addvar](#005-addvar)
@@ -93,6 +94,18 @@ Starts the given task and sets the private variables for the task with the given
 
 **Example:**\
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`runtask TaskMoveSinLeftAndRight poisonParticle 2 12 0`
+
+[Back to table of contents](#table-of-contents)
+***
+
+### 054 `waittask`
+**Arguments:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*pointer* TaskPtr
+
+Given a task pointer, sets the current script thread in wait state until the task is no longer running.
+
+**Example:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`waittask TaskMoveSinLeftAndRight`
 
 [Back to table of contents](#table-of-contents)
 ***
