@@ -73,11 +73,12 @@ This page will describe the functionality of each available animation script com
 ### 012 `startscript`
 **Arguments:**\
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*pointer* script
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*boolean* localVarCopy
 
-Given a pointer to an animation script, set the animation script for an available thread. The script will be executed on the available thread, and if the thread is in a waitstate, the waitstate is set as running. If all threads are occupied, the script will not be executed.
+Given a pointer to an animation script, set the animation script for an available thread. The script will be executed on the available thread. LocalVarCopy is a boolean which determines if the thread should inherit the local variable values from the parent.
 
 **Example:**\
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`startscript AnimationScript`
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`startscript AnimationScript true`
 
 [Back to table of contents](#table-of-contents)
 ***
@@ -85,15 +86,16 @@ Given a pointer to an animation script, set the animation script for an availabl
 ### 049 `runtask`
 **Arguments:**\
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*pointer* TaskPtr
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*halfword* varArg1
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*byte* Arg2
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*halfword* Arg1
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*halfword* Arg2
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*halfword* Arg3
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*halfword* Arg4
 
-Starts the given task and sets the private variables for the task with the given args. varArg1 is a variable, the variable is dereferenced and the value is used for the first arg.
+Starts the given task and sets the private variables for the task with the given args. All args can be variables.
 
 **Example:**\
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`runtask TaskMoveSinLeftAndRight poisonParticle 2 12 0`
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`runtask TaskMoveSinLeftAndRight poisonParticle 0x9006 0x9008 0`
 
 [Back to table of contents](#table-of-contents)
 ***
@@ -131,7 +133,7 @@ Given a scripting variable ID and numeric value, set the variable to the value. 
 Given source and destination variable IDs, copies the value from the source variable into the destination variable.Variables 0x800X series and lower may be used. These variables are the same as the overworld scripting variables.
 
 **Example:**\
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`copyvar 0x4000 0x800D`
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`copyvar 0x4000 0x900D`
 
 [Back to table of contents](#table-of-contents)
 ***
@@ -188,12 +190,11 @@ Given a variable ID and a numeric value, divides the variable's value by the giv
 [Back to table of contents](#table-of-contents)
 ***
 
-### 008 `divvar`
+### 009 `goto`
 **Arguments:**\
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*halfword* variable
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*halfword* value
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*word* address
 
-Given a variable ID and a numeric value, divides the variable's value by the given value. The quotient is stored in the given variable. Variables 0x800X series and lower may be used. These variables are the same as the overworld scripting variables.
+The script pointer is set to the given address. The script will continue from that address.
 
 **Example:**\
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`subvar 0x8000 0x12`
@@ -264,7 +265,7 @@ Compares the variable's value to the given value and sets the script thread's co
 > 0x03 = Variable is less than or equal to Value
 
 **Example:**\
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`compare 0x800D 0x30`
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`compare 0x900D 0x30`
 
 [Back to table of contents](#table-of-contents)
 ***
@@ -282,7 +283,7 @@ Compares the variableA's value to the value of variableB, and sets the script th
 > 0x03 = VariableA is less than or equal to VariableB 
 
 **Example:**\
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`comparevars 0x800D 0x8000`
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`comparevars 0x900D 0x8000`
 
 [Back to table of contents](#table-of-contents)
 ***
@@ -357,7 +358,7 @@ Sets the current thread as waiting. Threads in wait state will not execute the n
 Inorder to fade screen elements, a buffer is populated which contains all the elements which require fading. Each script thread has it's own buffer. Given a variable containing a sprite Id, adds the palette of the sprite into the buffer. Additionally, takes a boolean argument which determines to fade BGs or not.
 
 **Example:**\
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`addpalbuffer 0x800D true`
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`addpalbuffer 0x900D true`
 
 [Back to table of contents](#table-of-contents)
 ***
@@ -384,11 +385,12 @@ Inorder to fade screen elements, a buffer is populated which contains all the el
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*halfword* color
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*define* direction
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*boolean* wait
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*byte* amount
 
-Fades all elements included in the palbuffer into a given color in a specified amount of transitions. If the direction given is `FADETO` then fades the palettes into that color. If the direction given is `FADEFROM`, then fades from the given color into the original color. The `wait` boolean determines if the script thread should enter waitstate until the palettes finish fading. 
+Fades all elements included in the palbuffer into a given color in a specified amount of transitions. If the direction given is `FADETO` then fades the palettes into that color. If the direction given is `FADEFROM`, then fades from the given color into the original color. The `wait` boolean determines if the script thread should enter waitstate until the palettes finish fading. You can adjust the magnitude of the fade by changing the amount.
 
 **Example:**\
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`beginfade 8 0x1CF8 FADETO true`
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`beginfade 8 0x1CF8 FADETO true 10`
 
 [Back to table of contents](#table-of-contents)
 ***
@@ -455,7 +457,7 @@ Shakes a given BG layer. xQuake is the amount of pixels to shake the BG in the X
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*pointer* palette
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*pointer* oam
 
-Loads a sprite and marks it as invisible. The graphics and palette pointer must be to compressed data. Both the graphics and the palette will be full uncompressed and allocated in VRAM. The OAM pointer is to a raw OAM struct. Once the sprite is loaded it's ID is stored in variable `0x800D`.
+Loads a sprite and marks it as invisible. The graphics and palette pointer must be to compressed data. Both the graphics and the palette will be full uncompressed and allocated in VRAM. The OAM pointer is to a raw OAM struct. Once the sprite is loaded it's ID is stored in variable `0x900D`, referred to as LASTRESULT.
 The graphics pointer must be in this format:
 ```c
 struct CompressedSpriteSheet {
@@ -484,7 +486,7 @@ struct SpritePalette {
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*pointer* palette
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*pointer* oam
 
-Loads a sprite and marks it as invisible. The graphics and palette pointer must be to compressed data. The palette and the graphics pointer will **NOT** be committed to memory. Only used to create a template. The OAM pointer is to a raw OAM struct. Once the sprite is loaded it's ID is stored in variable `0x800D`.
+Loads a sprite and marks it as invisible. The graphics and palette pointer must be to compressed data. The palette and the graphics pointer will **NOT** be committed to memory. Only used to create a template. The OAM pointer is to a raw OAM struct. Once the sprite is loaded it's ID is stored in variable `0x900D`.
 The graphics pointer must be in this format:
 ```c
 struct CompressedSpriteSheet {
@@ -511,10 +513,10 @@ struct SpritePalette {
 **Arguments:**\
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*halfword* variable
 
-The variable argument must contain the sprite ID of a sprite. Deletes a sprite with that ID frees all tiles/palettes for the sprite.
+The variable argument must contain the sprite ID of a sprite. Deletes a sprite with that ID frees all tiles/palettes/oam matrix data, ect. for the sprite.
 
 **Example:**\
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`deletesprite 0x800D`
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`deletesprite 0x900D`
 
 [Back to table of contents](#table-of-contents)
 ***
@@ -529,7 +531,7 @@ The variable argument must contain the sprite ID of a sprite. Deletes a sprite w
 The variable parameter contains the ID of the sprite to render. The X and Y parameters are both variables which contain signed values, the sprite will appear at the specified coordinates. The rotscale animation is an affine transformation struct pointer containing rotation and scaling script for the sprite to run. The rotscale animation will be assigned to the sprite and started on render.
 
 **Example:**\
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`rendersprite 0x800D 50 100 nullrsf`
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`rendersprite 0x900D 50 100 nullrsf`
 
 [Back to table of contents](#table-of-contents)
 ***
@@ -541,7 +543,7 @@ The variable parameter contains the ID of the sprite to render. The X and Y para
 Given a variable containing a loaded sprite ID, show the sprite.
 
 **Example:**\
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`showsprite 0x800D`
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`showsprite 0x900D`
 
 [Back to table of contents](#table-of-contents)
 ***
@@ -553,7 +555,7 @@ Given a variable containing a loaded sprite ID, show the sprite.
 Given a variable containing a loaded sprite ID, hide the sprite.
 
 **Example:**\
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`hidesprite 0x800D`
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`hidesprite 0x900D`
 
 [Back to table of contents](#table-of-contents)
 ***
@@ -566,7 +568,7 @@ Given a variable containing a loaded sprite ID, hide the sprite.
 Given a variable containing a loaded sprite ID, sets that sprite's palette to the given uncompressed palette. Note any sprites sharing the palette will also be changed to the new palette.
 
 **Example:**\
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`setspritepal 0x800D palnew`
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`setspritepal 0x900D palnew`
 
 [Back to table of contents](#table-of-contents)
 ***
@@ -580,7 +582,7 @@ Given a variable containing a loaded sprite ID, sets that sprite's palette to th
 Given a variable containing a loaded sprite ID, mirrors the sprite into BG1 and sets the sprite as invisible. The Width and Height parameters refer to the amount of 8x8 tiles comprise the sprite's width and height. For example, a 64x64 sprite the width and height are both 8.
 
 **Example:**\
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`spritetobg 0x800D 8 8`
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`spritetobg 0x900D 8 8`
 
 [Back to table of contents](#table-of-contents)
 ***
@@ -611,7 +613,7 @@ Fades ONLY the spritebg (BG1) into a given color in a specified amount of transi
 Given a variable containing a loaded sprite ID, marks the sprite as not invisible. Also clears BG1's tilemap and tileset VRAM. Palram is unchanged.
 
 **Example:**\
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`spritebgclear 0x800D`
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`spritebgclear 0x900D`
 
 [Back to table of contents](#table-of-contents)
 ***
@@ -636,7 +638,7 @@ Marks all sprites not excluded for blending against BG1. CoefficientA and Coeffi
 Given a variable containing a loaded sprite ID, marks that sprite to be excluded from blending.
 
 **Example:**\
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`excludeblend 0x800D`
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`excludeblend 0x900D`
 
 [Back to table of contents](#table-of-contents)
 ***
@@ -648,7 +650,7 @@ Given a variable containing a loaded sprite ID, marks that sprite to be excluded
 Given a variable containing a loaded sprite ID, marks that sprite to be included for blending. This command is meant to be used on a sprite which has been excluded previously, as it undoes the exclusion flag from the sprite.
 
 **Example:**\
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`excludeblend 0x800D`
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`excludeblend 0x900D`
 
 [Back to table of contents](#table-of-contents)
 ***
@@ -697,11 +699,12 @@ Given a factor, lightens every sprite non-blend excluded sprite by that factor. 
 **Arguments:**\
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*halfword* variable
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*pointer* rotscaling animation
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*byte* index
 
-Given a variable containing a loaded sprite ID, assigns it a rotation scaling animation script pointer. The rotscale animation is an affine transformation struct pointer containing rotation and scaling script for the sprite to run. The rotscale animation will be assigned to the sprite and started on render.
+Given a variable containing a loaded sprite ID, assigns it a rotation scaling animation script pointer. The rotscale animation is an affine transformation struct pointer containing rotation and scaling script for the sprite to run. The rotscale animation will be assigned to the sprite and started on render. Index will run a specific animation from a table of animation scripts.
 
 **Example:**\
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`animatesprite 0x800D rotscaleanim`
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`animatesprite 0x900D rotscaleanim 0`
 
 [Back to table of contents](#table-of-contents)
 ***
@@ -726,11 +729,12 @@ Given a variable containing a loaded sprite ID, assigns it a frames animation sc
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*halfword* xOffset
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*halfword* yOffset
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*halfword* frames
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*boolean* boolwait
 
-Given a variable containing a loaded sprite ID, moves the sprite xOffset pixels to the left and yOffset pixels to the right. Continues apply the offset for the given amount of frames. xOffset and yOffset are both signed values, allowing for right and upward movement respectively.
+Given a variable containing a loaded sprite ID, moves the sprite xOffset pixels to the left and yOffset pixels to the right. Continues apply the offset for the given amount of frames. xOffset and yOffset are both signed values, allowing for right and upward movement respectively. If the boolwait is set to true, then the command will unset the waitstate for the thread once it is complete.
 
 **Example:**\
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`movesprite 0x800D 5 5 20`
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`movesprite 0x900D 5 5 20 true`
 
 [Back to table of contents](#table-of-contents)
 ***
@@ -751,7 +755,7 @@ Given a variable containing a loaded sprite ID, moves the sprite xOffset pixels 
 Moves a sprite in a wave from it's position to the position of a second sprite. VariableA contains the sprite ID of the sprite to move in the wave, and VariableB contains the sprite ID of the destination sprite. The remaining arguements customize the wave. Amplitude is the height of the wave, the frequency is the amount of "bounces" the wave has. If the wavetype is `BOUNCE`, then the sinwave will only contain positive values. If the wavetype is `SINWAVE` it will be a normal sine wave.
 
 **Example:**\
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`movewave 0x8000 0x800D 2 32 SINWAVE`
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`movewave 0x8000 0x900D 2 32 SINWAVE`
 
 
 [Back to table of contents](#table-of-contents)
@@ -796,7 +800,7 @@ Flash a sprite a certain color some about of times, given a variable containing 
 **Arguments:**\
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*No Args*
 
-Sets variable 0x800D with the ID of the attacker's sprite. This will only work if the animation is for a move, or manually set in the action event.
+Sets variable 0x900D with the ID of the attacker's sprite. This will only work if the animation is for a move, or manually set in the action event.
 
 **Example:**\
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`getattacker`
@@ -808,7 +812,7 @@ Sets variable 0x800D with the ID of the attacker's sprite. This will only work i
 **Arguments:**\
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*No Args*
 
-Sets variable 0x800D with the ID of the defender's sprite. This will only work if the animation is for a move, or manually set in the action event.
+Sets variable 0x900D with the ID of the defender's sprite. This will only work if the animation is for a move, or manually set in the action event.
 
 **Example:**\
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`getdefender`
