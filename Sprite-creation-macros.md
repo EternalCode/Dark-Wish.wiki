@@ -20,7 +20,7 @@
 
 * Size: s32x32 * 3 \
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Notice, that paralyze.png is 32x32 pixels, and 3 frames.\
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; We use a lowercase `s` prefix followed by the size of a single frame in pixels.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; We use a lowercase `s` prefix followed by the size of a single frame in pixels.\
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Then since there are 3 frames, you simply multiply it by 3, getting `s32x32 * 3`.
 
 * Tag: 403\
