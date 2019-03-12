@@ -141,7 +141,8 @@ The possible macros are:
 
 **Arguments:**\
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*number* frame number
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*number* size
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*define* size
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*define* flips
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*number* duration
 
 **Example:**\
@@ -149,7 +150,8 @@ The possible macros are:
 
 The Frame number refers to which frame to show. The first LxW pixels defined in the size is the first frame, and consequent frames are below it.
 For the size define, any valid size works, simple do `sLengthxWidth` where Length and Width are in pixels.
-The duration is the amount of frames for the current frame to play. If the animation ends after this `SHOW_FRAME` command, then it will stop at the given frame.
+Flips are whether or not to flip the sprite's frame horizontally, vertically or both. Use `HFLIP`, `VFLIP` for one of the two, and use `HVFLIP` for both horizontal and vertical flip. Using `NOFLIP` if there is no flipping to take place.
+The duration is the amount of frames for the current frame to play, 63 max. If the animation ends after this `SHOW_FRAME` command, then it will stop at the given frame.
 </p>
 </details>
 <details><summary>JUMP_FRAME</summary>
@@ -193,9 +195,9 @@ Ends the current Frame Animation
 **Complete Example:**
 ```c
 BEGIN_FRAME_ANIM(confusedFrames)
-    SHOW_FRAME(0, s16x16, 20)
-    SHOW_FRAME(1, s16x16, 20)
-    SHOW_FRAME(2, s16x16, 20)
+    SHOW_FRAME(0, s16x16, NOFLIP, 20)
+    SHOW_FRAME(1, s16x16, NOFLIP, 20)
+    SHOW_FRAME(2, s16x16, NOFLIP, 20)
     JUMP_FRAME(0)
 END_ANIM()
 ```
